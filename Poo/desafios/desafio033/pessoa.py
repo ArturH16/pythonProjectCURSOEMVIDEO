@@ -4,9 +4,8 @@ from datetime import date
 class Pessoa(ABC):
     def __init__(self,nome,nasc):
         self._nome = nome
-        self._nascimento = nasc
-        self.idade = date.today().year - self.nascimento
-
+        self._nascimento = None
+        self.nascimento = nasc
     @property
     def nascimento(self):
         return self._nascimento
@@ -16,4 +15,10 @@ class Pessoa(ABC):
             raise ValueError(f"Ano {ano_novo} é inválido")
         else:
             self._nascimento = ano_novo
-            self.idade = date.today().year - self.nascimento
+    @property
+    def idade(self):
+        idade = date.today().year - self._nascimento
+        return  idade
+    @idade.setter
+    def idade(self,novaIdade):
+        raise PermissionError("Você não pode alterar a idade. Mude o ano de nascimento.")
