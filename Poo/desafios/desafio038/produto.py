@@ -1,0 +1,8 @@
+
+class Produto:
+    def __init__(self,nome,preco):
+        self.nome = nome
+        self.preco = preco
+
+    def __str__(self) -> str:
+        return f"{self.nome} (R$ {self.preco:,.2f})"
